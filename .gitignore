@@ -1,0 +1,13 @@
+# Build output
+build/
+*.apk
+*.idsig
+
+# Signing material — NEVER commit a keystore or its password
+keystore/
+*.keystore
+release-password.txt
+
+# Editor / OS
+.DS_Store
+*.swp
