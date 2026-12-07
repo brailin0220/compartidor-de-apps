@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.brailin.compartirapps"
+    android:versionCode="2"
+    android:versionName="1.1">
+
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+
+    <!-- v1.1: CERO permisos. La v1.0 pedia QUERY_ALL_PACKAGES y
+         REQUEST_DELETE_PACKAGES y Play Protect la marcaba como danina.
+         Ahora la lista de apps se obtiene preguntando por las apps que se
+         pueden abrir (intent MAIN/LAUNCHER), que no necesita ningun permiso
+         especial, solo esta declaracion de visibilidad. La desinstalacion
+         se sigue ofreciendo con el intent del sistema, que no pide permiso.
+         SIN permiso de INTERNET: no puede cargar anuncios ni rastrear. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:label="Mi Compartidor de Apps"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@android:style/Theme.Material.NoActionBar"
+        android:allowBackup="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Proveedor propio (sin librerías externas) para entregar los APK
+             a Bluetooth, WhatsApp, Drive, etc. de forma segura. -->
+        <provider
+            android:name=".ShareProvider"
+            android:authorities="com.brailin.compartirapps.shareprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+    </application>
+</manifest>
